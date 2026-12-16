@@ -50,10 +50,7 @@ class SentryHandler extends AbstractProcessingHandler
      */
     public function getLevel(): Level
     {
-        return Level::fromValue(
-            /** @phpstan-ignore-next-line */
-            $this->config->getLogLevel(),
-        );
+        return Level::tryFrom($this->config->getLogLevel()) ?? Level::Error;
     }
 
     /**
@@ -65,12 +62,7 @@ class SentryHandler extends AbstractProcessingHandler
             return false;
         }
 
-        $this->setLevel(
-            Level::fromValue(
-                /** @phpstan-ignore-next-line */
-                $this->config->getLogLevel(),
-            ),
-        );
+        $this->setLevel($this->getLevel());
 
         return parent::isHandling($record);
     }
